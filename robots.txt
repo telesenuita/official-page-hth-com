@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://telesenuita.github.io/official-page-hth-com/sitemap.xml

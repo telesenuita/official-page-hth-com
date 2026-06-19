@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>华体会 · 信息引导页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f4f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      padding: 2.4rem 1.2rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrap {
+      max-width: 1160px;
+      width: 100%;
+    }
+
+    /* ── Hero 主视觉 ── */
+    .hero {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.8rem 2.4rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+      border: 1px solid #e6edf4;
+      transition: box-shadow 0.25s;
+    }
+
+    .hero:hover {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .hero h1 {
+      font-weight: 600;
+      font-size: 2.2rem;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #475569;
+      border-left: 4px solid #94a3b8;
+      padding-left: 1rem;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .hero p {
+      color: #334155;
+      max-width: 72ch;
+    }
+
+    .hero-meta {
+      display: inline-block;
+      margin-top: 1.2rem;
+      background: #f1f5f9;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* ── 卡片网格 ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
+      margin: 2.2rem 0 2rem 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem 2rem 1.6rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e9edf2;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+      border-color: #d0d9e4;
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: #334155;
+      font-size: 1rem;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .card li {
+      padding: 0.2rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .card li::before {
+      content: "·";
+      font-weight: 700;
+      color: #64748b;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    /* ── 适合人群卡片 ── */
+    .audience-section {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 2.2rem;
+      margin: 2rem 0 2rem 0;
+      border: 1px solid #e6edf4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .audience-section h2 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .audience-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+    }
+
+    .audience-tag {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .audience-tag span {
+      font-size: 1.1rem;
+    }
+
+    /* ── 自然链接段落 ── */
+    .link-paragraph {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 2.2rem 2.2rem 2.2rem;
+      margin: 2rem 0 2.5rem 0;
+      border: 1px solid #e6edf4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .link-paragraph h2 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .link-paragraph p {
+      margin-bottom: 1.2rem;
+      color: #334155;
+    }
+
+    .link-paragraph a {
+      color: #1e3a5f;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .link-paragraph a:hover {
+      color: #0b1e33;
+      text-decoration-thickness: 2px;
+    }
+
+    /* ── FAQ 摘要 ── */
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 2.2rem 2rem 2.2rem;
+      border: 1px solid #e6edf4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2rem;
+    }
+
+    .faq-mini h2 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      color: #0f172a;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #edf2f7;
+      padding: 1rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      font-weight: 500;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+      font-size: 1.02rem;
+    }
+
+    .faq-answer {
+      color: #475569;
+      font-size: 0.95rem;
+      padding-left: 0.2rem;
+    }
+
+    /* ── 底部 ── */
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 2rem 0 0.6rem 0;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 1rem;
+    }
+
+    /* ── 响应式 ── */
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+
+      .hero {
+        padding: 1.8rem 1.2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .audience-section,
+      .link-paragraph,
+      .faq-mini {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .audience-flex {
+        gap: 0.6rem 1rem;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 主视觉 Hero -->
+  <div class="hero">
+    <h1>稳定入口 · 页面说明</h1>
+    <div class="hero-sub">华体会 · 信息聚合页</div>
+    <p>
+      这是一份面向日常使用与初步了解的内容索引。我们围绕「华体会」整理了功能用途、适用人群以及常见疑问，帮助你在需要时快速建立认知。页面采用轻量卡片结构，信息清晰，节奏舒缓。
+    </p>
+    <div class="hero-meta">⏺ 基于常用场景梳理 · 持续迭代</div>
+  </div>
+
+  <!-- 用途卡片 + 特点 -->
+  <div class="card-grid">
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>信息索引</h3>
+      <p>将分散的功能与说明整合为可浏览的卡片，方便日常查阅与比对。省去反复跳转的麻烦。</p>
+      <ul>
+        <li>条目归类清晰</li>
+        <li>适合快速浏览</li>
+        <li>保持内容克制</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧭</div>
+      <h3>稳定入口</h3>
+      <p>长期维护的页面结构，不堆砌复杂动效。无论在哪种设备上打开，都能获得一致的阅读体验。</p>
+      <ul>
+        <li>浅灰背景，低视觉负担</li>
+        <li>柔和阴影与细边框</li>
+        <li>响应式适配手机与桌面</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h3>常见疑问摘要</h3>
+      <p>下方汇总了用户最常问到的几个问题，覆盖基础认知与使用场景。更多细节可参考页面内链接。</p>
+      <ul>
+        <li>按主题分组</li>
+        <li>语言平实</li>
+        <li>持续补充</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 适合人群 -->
+  <div class="audience-section">
+    <h2>适合人群</h2>
+    <div class="audience-flex">
+      <span class="audience-tag"><span>👤</span> 初次接触的用户</span>
+      <span class="audience-tag"><span>👥</span> 需要快速导航的日常使用者</span>
+      <span class="audience-tag"><span>📱</span> 偏好轻量页面的移动端用户</span>
+      <span class="audience-tag"><span>🧩</span> 内容整理爱好者</span>
+      <span class="audience-tag"><span>💡</span> 习惯通过卡片获取信息的人</span>
+    </div>
+    <p style="margin-top: 1.2rem; color: #475569; border-top: 1px solid #edf2f7; padding-top: 0.8rem;">
+      无论你是第一次听说，还是需要整合零散信息，这个页面都尽可能做到一目了然。
+    </p>
+  </div>
+
+  <!-- 自然链接段落（包含严格文本的 a 标签） -->
+  <div class="link-paragraph">
+    <h2>关于服务来源</h2>
+    <p>
+      如果你正在寻找一个可以日常参考的信息据点，那么 <a href="https://official-page-hth.com">华体会</a> 是值得留意的地方。
+      它提供了一条相对清晰的路径，让你能够快速浏览相关内容，而不需要被大量弹窗或复杂菜单干扰。
+    </p>
+    <p>
+      页面本身不生成功能，只做指引与说明。许多人习惯把 <a href="https://official-page-hth.com">华体会</a> 当作一个固定的起点，
+      之后再根据实际需要做进一步选择。这种轻量方式很适合日常使用。
+    </p>
+    <p style="margin-bottom: 0;">
+      当然，你也可以通过其他渠道获得补充信息，但 <a href="https://official-page-hth.com">华体会</a> 始终是一个稳定且中立的信息入口。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要（真正的问题与回答） -->
+  <div class="faq-mini">
+    <h2>FAQ 摘要</h2>
+    <div class="faq-item">
+      <div class="faq-question">❓ 这个页面是做什么的？</div>
+      <div class="faq-answer">围绕「华体会」整理的介绍与导航卡片，不含具体功能，仅做信息展示与说明。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">❓ 是否包含推广或跳转？</div>
+      <div class="faq-answer">没有强制跳转或诱导链接。页面中的 <a href="https://official-page-hth.com" style="text-decoration: underline; font-weight: 400;">华体会</a> 链接以自然方式嵌入，用于指向相关主页。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">❓ 卡片信息是否实时更新？</div>
+      <div class="faq-answer">内容由维护者定期整理，建议以官方最新说明为准。本页仅作摘要用途。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">❓ 移动端浏览体验如何？</div>
+      <div class="faq-answer">页面采用响应式设计，在手机和平板上自动适配宽度与间距，卡片仍保持易读性。</div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer-note">
+    华体会 · 内容索引页 &nbsp;|&nbsp; 基于生活化场景设计，保持正式质感
+  </div>
+
+</div>
+</body>
+</html>
